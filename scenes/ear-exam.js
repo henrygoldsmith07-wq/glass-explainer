@@ -173,10 +173,10 @@ export function createEarExam() {
   hand.add(cuff);
 
   const labels = [
-    { text: 'Pinna', pos: new THREE.Vector3(0.42, 0.2, 0.42), t0: 1.4, t1: 4.2 },
-    { text: 'Ear canal', pos: new THREE.Vector3(0.42, -0.02, 0.3), t0: 4.0, t1: 7.0 },
-    { text: 'Eardrum', pos: new THREE.Vector3(0.42, -0.24, 0.12), t0: 6.6, t1: 9.6 },
-    { text: 'Ossicles', pos: new THREE.Vector3(0.42, -0.44, 0.02), t0: 8.2, t1: 11.2 },
+    { text: 'Pinna', pos: new THREE.Vector3(-0.3, 0.26, 0.45), t0: 1.4, t1: 4.2 },
+    { text: 'Ear canal', pos: new THREE.Vector3(-0.3, 0.02, 0.35), t0: 4.0, t1: 7.0 },
+    { text: 'Eardrum', pos: new THREE.Vector3(-0.3, -0.2, 0.22), t0: 6.6, t1: 9.6 },
+    { text: 'Ossicles', pos: new THREE.Vector3(-0.3, -0.42, 0.1), t0: 8.2, t1: 11.2 },
   ].map(l => { const s = labelSprite(l.text); s.position.copy(l.pos); scene.add(s); return { ...l, sprite: s }; });
 
   const waves = [];
@@ -218,9 +218,10 @@ export function createEarExam() {
     const cut = smooth(3.0, 4.4, tt);
     const back = smooth(10.4, 12, tt);
 
-    otoscope.position.set(0.06 + 0.8 * (1 - approach) + 0.06 * enter * (1 - back), -0.025 + 0.1 * (1 - approach), 0.52 + 0.5 * (1 - approach) - 0.22 * enter * (1 - back) + 0.45 * back);
+    otoscope.position.set(0.06 + 0.8 * (1 - approach) + 0.04 * enter * (1 - back), -0.025 + 0.1 * (1 - approach), 0.72 + 0.5 * (1 - approach) - 0.1 * enter * (1 - back) + 0.45 * back);
     otoscope.rotation.set(0, 0, -0.25 * (1 - approach));
     hand.position.copy(otoscope.position);
+    hand.scale.setScalar(0.8);
     hand.rotation.copy(otoscope.rotation);
 
     const lightOn = smooth(2.0, 2.8, tt) * (1 - smooth(10.6, 11.6, tt));
