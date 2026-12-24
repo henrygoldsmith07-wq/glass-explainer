@@ -47,20 +47,20 @@ export function createEarExam() {
   const head = new THREE.Group();
   scene.add(head);
 
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.5, 48, 36), mat(SKIN, { roughness: 0.58 }));
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.5, 48, 36), mat(SKIN, { roughness: 0.58, transparent: true }));
   skull.scale.set(0.94, 1.12, 0.98);
   head.add(skull);
 
-  const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 24), mat(SKIN, { roughness: 0.6 }));
+  const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 24), mat(SKIN, { roughness: 0.6, transparent: true }));
   jaw.position.set(-0.1, -0.34, 0.02);
   jaw.scale.set(0.92, 0.84, 0.88);
   head.add(jaw);
 
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 0.6, 24), mat(SKIN_DARK, { roughness: 0.7 }));
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 0.6, 24), mat(SKIN_DARK, { roughness: 0.7, transparent: true }));
   neck.position.set(-0.06, -0.72, 0);
   head.add(neck);
 
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.52, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.42), mat(0x2a2118, { roughness: 0.9 }));
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.52, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.42), mat(0x2a2118, { roughness: 0.9, transparent: true }));
   hair.scale.set(0.96, 1.12, 1.0);
   hair.position.set(0.04, 0.02, -0.03);
   hair.rotation.z = 0.18;
@@ -83,14 +83,14 @@ export function createEarExam() {
   ear.position.set(0.06, -0.02, 0.46);
   head.add(ear);
 
-  const pinna = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.045, 20, 40), mat(SKIN, { roughness: 0.55 }));
+  const pinna = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.045, 20, 40), mat(SKIN, { roughness: 0.55, transparent: true }));
   pinna.scale.set(0.82, 1.18, 0.7);
   ear.add(pinna);
-  const concha = new THREE.Mesh(new THREE.SphereGeometry(0.09, 24, 18), mat(SKIN_DARK, { roughness: 0.7 }));
+  const concha = new THREE.Mesh(new THREE.SphereGeometry(0.09, 24, 18), mat(SKIN_DARK, { roughness: 0.7, transparent: true }));
   concha.scale.set(0.8, 1.05, 0.5);
   concha.position.set(0, -0.01, -0.02);
   ear.add(concha);
-  const tragus = new THREE.Mesh(new THREE.SphereGeometry(0.038, 16, 12), mat(SKIN));
+  const tragus = new THREE.Mesh(new THREE.SphereGeometry(0.038, 16, 12), mat(SKIN, { transparent: true }));
   tragus.position.set(-0.09, -0.025, 0.04);
   ear.add(tragus);
 
@@ -189,12 +189,12 @@ export function createEarExam() {
 
   const DUR = 12;
   const camKeys = [
-    { t: 0, p: [2.3, 0.42, 2.8], l: [0.05, -0.06, 0.15] },
-    { t: 2.2, p: [1.55, 0.2, 1.85], l: [0.06, -0.03, 0.3] },
-    { t: 4.2, p: [1.05, 0.06, 1.2], l: [0.06, -0.03, 0.3] },
-    { t: 7.0, p: [0.88, 0.0, 0.92], l: [0.06, -0.03, 0.2] },
-    { t: 9.6, p: [0.8, -0.02, 0.78], l: [0.06, -0.03, 0.12] },
-    { t: 12, p: [2.0, 0.34, 2.3], l: [0.05, -0.06, 0.15] },
+    { t: 0, p: [3.6, 0.55, 4.2], l: [0.05, -0.1, 0.2] },
+    { t: 2.2, p: [2.6, 0.3, 3.0], l: [0.06, -0.05, 0.3] },
+    { t: 4.2, p: [1.9, 0.12, 2.1], l: [0.06, -0.03, 0.35] },
+    { t: 7.0, p: [1.25, 0.02, 1.35], l: [0.06, -0.03, 0.3] },
+    { t: 9.6, p: [1.1, -0.02, 1.15], l: [0.06, -0.03, 0.25] },
+    { t: 12, p: [3.2, 0.45, 3.7], l: [0.05, -0.1, 0.2] },
   ];
   const smooth = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
   function camAt(t) {
@@ -230,12 +230,9 @@ export function createEarExam() {
     canalGlow.material.opacity = 0.4 * cut * (1 - back);
 
     const glass = 0.14 + 0.86 * (1 - cut);
-    for (const m of [skull, jaw, hair, pinna, concha, tragus]) {
-      m.material.transparent = cut > 0.01;
+    for (const m of [skull, jaw, hair, pinna, concha, tragus, neck]) {
       m.material.opacity = glass;
     }
-    neck.material.transparent = cut > 0.01;
-    neck.material.opacity = glass;
 
     const vib = tt > 8.4 && tt < 10.2 ? Math.sin((tt - 8.4) * 34) * 0.07 : 0;
     drum.scale.setScalar(1 + vib);
