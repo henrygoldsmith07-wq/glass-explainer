@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Explainer — 26 short films, built in 3D</title>
+<meta name="description" content="A library of 26 short 3D films: how-it-works cutaways and animal facts, rendered frame by frame at 1080x1920.">
+<style>
+:root{--bg:#05070d;--surface:#0a0e16;--line:rgba(255,255,255,.08);--text:#e8ecf2;--muted:#8b95a5;--soft:#a7b0bf;--amber:#ffd166;--cyan:#7fd6ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:rgba(5,7,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none;font-size:16px}
+.mark{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#ffd166,#ff8a4a);box-shadow:0 0 18px rgba(255,209,102,.45)}
+nav{display:flex;gap:24px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:76px 0 56px}
+h1{font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:.98;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
+h1 em{font-style:normal;color:var(--amber)}
+.lede{font-size:18px;line-height:1.55;color:var(--soft);max-width:44ch;margin:0 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--amber);color:#14100a}
+.btn-primary:hover{background:#ffdc85}
+.btn-ghost{border-color:rgba(255,255,255,.14);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3)}
+.stage{position:relative;height:500px;perspective:1400px;display:flex;align-items:center;justify-content:center}
+.stage::before{content:"";position:absolute;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.16),rgba(255,209,102,0) 65%)}
+.ring{position:relative;width:186px;height:330px;transform-style:preserve-3d;animation:spin 40s linear infinite}
+.ring figure{position:absolute;inset:0;margin:0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.55);background:var(--surface)}
+.ring img{width:100%;height:100%;object-fit:cover}
+@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.stats{display:flex;gap:40px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em;font-weight:700}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding:68px 0 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.025em;margin:0;font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--soft);font-size:14px;cursor:pointer;font-family:inherit}
+.filter:hover{border-color:rgba(255,255,255,.28);color:var(--text)}
+.filter[aria-pressed="true"]{background:var(--text);color:#0a0d14;border-color:transparent;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px 18px}
+.card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit}
+.thumb{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#101725,#070a12);border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .thumb img{transform:scale(1.04)}
+.card:hover .thumb{border-color:rgba(255,209,102,.5)}
+.card:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:16px}
+.card h3{font-size:15px;line-height:1.3;font-weight:600;margin:10px 0 4px;letter-spacing:-.01em}
+.card p{font-size:13px;color:var(--muted);margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.panel h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.panel p{margin:0 0 14px;color:var(--soft);line-height:1.55;font-size:15px}
+.panel ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:14px;line-height:1.75}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+.step b{display:block;font-size:13px;color:var(--amber);margin-bottom:6px;letter-spacing:.04em}
+.step h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+.step p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.pubs{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--soft);font-size:15px}
+footer{margin-top:76px;padding:28px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
+.backdrop.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;top:0;right:0;height:100%;width:min(460px,100vw);background:#0a0e16;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:40;overflow-y:auto;padding:24px}
+.sheet.open{transform:none}
+.sheet .close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(10,14,22,.85);color:var(--text);cursor:pointer;font-size:18px;line-height:1;font-family:inherit}
+.sheet .close:hover{border-color:rgba(255,255,255,.35)}
+.sheet .still{aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px;background:linear-gradient(160deg,#101725,#070a12)}
+.sheet .still img{width:100%;height:100%;object-fit:cover}
+.sheet h3{font-size:22px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.2}
+.sheet .meta{font-size:13px;color:var(--muted);margin:0 0 16px}
+.sheet .cap{font-size:15px;line-height:1.6;color:#c7cedb;margin:0 0 20px}
+.sheet h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+.sheet ul{list-style:none;padding:0;margin:0}
+.sheet li{margin-bottom:8px;font-size:14px;line-height:1.45}
+.sheet li a{color:var(--cyan);text-decoration:none}
+.sheet li a:hover{text-decoration:underline}
+.sheet .none{font-size:14px;color:var(--muted);margin:0}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:44px;gap:24px}.stage{height:400px}.ring{width:150px;height:267px}.two,.steps{grid-template-columns:1fr}nav{display:none}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none;transform:rotateY(-24deg)}html{scroll-behavior:auto}.thumb img,.sheet,.backdrop{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#top"><span class="mark"></span>Glass Explainer</a><nav><a href="#library">Library</a><a href="#formats">Formats</a><a href="#made">How it's made</a><a href="#evidence">Sources</a></nav></div></header>
+<main id="top">
+<div class="wrap">
+  <section class="hero" style="padding-top:76px">
+    <div>
+      <h1>26 short films,<br>built in <em>3D</em>.</h1>
+      <p class="lede">How-it-works cutaways and animal facts, rendered frame by frame at 1080×1920.</p>
+      <div class="actions"><a class="btn btn-primary" href="#library">Browse the library</a><a class="btn btn-ghost" href="#made">How it's made</a></div>
+    </div>
+    <div class="stage" aria-hidden="true"><div class="ring" id="ring"></div></div>
+  </section>
+  <div class="stats">
+    <div class="stat"><b>26</b><span>films</span></div>
+    <div class="stat"><b>14</b><span>how it works</span></div>
+    <div class="stat"><b>12</b><span>never want to meet</span></div>
+    <div class="stat"><b>1080×1920</b><span>30 fps</span></div>
+  </div>
+  <section id="library">
+    <div class="sec-head"><h2>Library</h2><div class="filters" role="group" aria-label="Filter films"><button class="filter" data-f="all" aria-pressed="true">All 26</button><button class="filter" data-f="F9" aria-pressed="false">How it works 14</button><button class="filter" data-f="F13" aria-pressed="false">Never want to meet 12</button></div></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="formats">
+    <div class="sec-head"><h2>Two formats</h2></div>
+    <div class="two">
+      <div class="panel"><h3>How it works</h3><p>Cutaway and exploded-view explainers. Eight beats, 43–59 seconds, 110–120 words, labels on every part.</p><ul><li>14 films</li><li>Mechanisms: watch, jet engine, fridge, padlock, zipper, engine, toilet, rocket, derailleur, speaker, differential, microphone, microwave, record player</li></ul></div>
+      <div class="panel"><h3>Never want to meet</h3><p>One animal, one danger, under 40 words. The twist lands in the first three seconds, then the last line replays.</p><ul><li>12 films</li><li>Animals: hippo, box jellyfish, cassowary, cone snail, saltwater crocodile, stonefish, Komodo dragon, blue-ringed octopus, inland taipan, deathstalker scorpion, Cape buffalo, polar bear</li></ul></div>
+    </div>
+  </section>
+  <section id="made">
+    <div class="sec-head"><h2>How it's made</h2></div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Script</h3><p>Researched and sourced. The hook lands in the first three seconds.</p></div>
+      <div class="step"><b>02</b><h3>Voice</h3><p>Kokoro text-to-speech, timed word by word for karaoke captions.</p></div>
+      <div class="step"><b>03</b><h3>3D</h3><p>Three.js scenes rendered frame by frame in headless Chrome, with a licensed music bed.</p></div>
+      <div class="step"><b>04</b><h3>Check</h3><p>13 automated checks: resolution, loudness, captions, motion, luminance.</p></div>
+    </div>
+  </section>
+  <section id="evidence">
+    <div class="sec-head"><h2>Sources</h2></div>
+    <p class="lede" style="margin-bottom:18px">Every film cites its sources on screen. Open any film to see them.</p>
+    <div class="pubs" id="pubs"></div>
+  </section>
+</div>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%"><span>Glass Explainer — 26 films, built in 3D. Three.js · Kokoro · ffmpeg.</span><span>No accounts, no tracking.</span></div></footer>
+</main>
+<div class="backdrop" id="backdrop"></div>
+<aside class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-label="Film details">
+  <button class="close" id="close" aria-label="Close">×</button>
+  <div class="still"><img id="s-img" alt="" width="540" height="960"></div>
+  <h3 id="s-title"></h3>
+  <p class="meta" id="s-meta"></p>
+  <p class="cap" id="s-cap"></p>
+  <h4>Sources</h4>
+  <ul id="s-src"></ul>
+</aside>
+<script>
+const FILMS = [{"key":"3d-explainer-20261223-01","title":"How a mechanical watch ticks","hook":"No battery. No electronics. This watch runs on a coiled steel spring.","caption":"No battery. No electronics. This watch runs on a coiled steel spring. How a mechanical watch turns a spring into 28,800 ticks an hour. #shorts #howitworks #engineering #watches","fmt":"F9","dur":45,"sources":[]},{"key":"3d-explainer-20261223-02","title":"How a jet engine works","hook":"Most modern airliners fly on this: a turbofan. Watch where the air goes.","caption":"Most modern airliners fly on this: a turbofan. Watch where the air goes — fan, compressor, combustor, turbine, nozzle. #shorts #howitworks #engineering #aviation","fmt":"F9","dur":45,"sources":[]},{"key":"3d-explainer-20261223-03","title":"How a fridge gets cold","hook":"A fridge does not make cold. It moves heat. Here is how.","caption":"A fridge does not make cold. It moves heat. Four parts, one loop: compressor, condenser, expansion valve, evaporator. #shorts #howitworks #science #engineering","fmt":"F9","dur":49.3,"sources":[]},{"key":"3d-explainer-20261223-04","title":"How a pin tumbler padlock works","hook":"Five tiny pins are all that stand between a stranger and your padlock.","caption":"Five tiny pins are all that stand between a stranger and your padlock. This is a pin tumbler lock: inside the cylinder are spring-loaded pins of varying lengths, and each stack has a key pin and a driver pin pushed down by a spring. The correct key lifts each pin pair so the break between key pin and driver pin lines up at the shear line; with every break aligned, the plug can rotate. A wrong key leaves the pins misaligned and the plug stays locked. Most pin tumbler locks use five or six pin stacks. Linus Yale Jr patented his cylinder pin-tumbler lock in 1861.","fmt":"F9","dur":46.8,"sources":[]},{"key":"3d-explainer-20261223-05","title":"How a zipper works","hook":"A zipper is two rows of teeth — and one slider decides whether they lock or split.","caption":"A zipper is two rows of teeth — and one slider decides whether they lock or split. A zipper is a slider on two rows of metal or plastic teeth; the teeth may be discrete pieces, or shaped from a continuous coil. Inside the slider is a Y-shaped channel: as it moves, the channel meshes the teeth together, and moving it the other way separates them. Whitcomb L. Judson patented the original design in 1892. B.F. Goodrich coined 'zipper' in 1923, and clothing did not widely use it until the 1930s. Gideon Sundback's separable fastener, US patent 1,219,881, was filed on 27 August 1915 and granted on 20 March 1917.","fmt":"F9","dur":57.6,"sources":[]},{"key":"3d-explainer-20261223-06","title":"How a four-stroke engine works","hook":"Four strokes, two crankshaft turns, one spark — that is how a petrol engine turns fuel into motion.","caption":"Four strokes, two crankshaft turns, one spark — that is how a petrol engine turns fuel into motion. The piston moves through four strokes: intake, compression, power and exhaust. On intake, the intake valve is open and the piston draws in the air-fuel mixture; on compression, both valves are closed and the piston squeezes the mixture. At top dead center, the spark plug ignites the mixture — the power stroke. On exhaust, the exhaust valve opens and the gases are pushed out. All four strokes take two crankshaft turns, 720 degrees. Nikolaus Otto's US patent 194,047 was filed on 13 July 1876 and granted on 14 August 1877.","fmt":"F9","dur":56.1,"sources":[]},{"key":"3d-explainer-20261223-07","title":"How a toilet flush works","hook":"A toilet does not push waste away. It siphons it out.","caption":"A toilet does not push waste away. It siphons it out. Press the handle, and it lifts the flapper, releasing water from the tank into the bowl. The water enters the bowl through the rim jets and the siphon jet; the siphon jet primes the trapway, starting a siphon that pulls the waste out. Then the flapper reseals, and the fill valve refills the tank for the next flush. The first UK patent for a flushing water closet was granted to Alexander Cumming in 1775, for the S-shaped trap. In the US, the federal maximum is 1.6 gallons per flush, and WaterSense toilets use 1.28 gallons or less.","fmt":"F9","dur":50.4,"sources":[]},{"key":"3d-explainer-20261223-08","title":"How a rocket engine works","hook":"A rocket engine carries its own oxygen. That is why it works in space.","caption":"A rocket engine carries its own oxygen. That is why it works in space. Two tanks feed it — fuel and oxidizer — and pumps drive both into the engine at enormous pressure. They meet in the combustion chamber and ignite, burning at over three thousand degrees. That hot gas is forced through a narrow throat and out through a widening bell-shaped nozzle: the nozzle turns heat into speed, and by the time the gas leaves it is moving faster than sound. The exhaust shoots backward and the engine is pushed forward — that is thrust. And the nozzle does not melt because cold fuel runs through channels in its walls first, cooling them. Fuel, oxidizer, combustion chamber, nozzle. No air needed. That is how a rocket reaches orbit.","fmt":"F9","dur":50.9,"sources":[{"pub":"Wikipedia","url":"https://en.wikipedia.org/wiki/Rocket_engine"},{"pub":"NASA Glenn Research Center","url":"https://www.grc.nasa.gov/www/k-12/airplane/rocket.html"},{"pub":"Wikipedia","url":"https://en.wikipedia.org/wiki/Liquid-propellant_rocket"},{"pub":"Wikipedia","url":"https://en.wikipedia.org/wiki/De_Laval_nozzle"},{"pub":"Wikipedia","url":"https://en.wikipedia.org/wiki/Regenerative_cooling_(rocket"}]},{"key":"3d-explainer-20261224-01","title":"How a bicycle derailleur works","hook":"One pull of the cable, and the chain climbs to a bigger sprocket.","caption":"One pull of the cable, and the chain climbs to a bigger sprocket. The rear derailleur uses a parallelogram linkage and a cage with two pulleys. The guide pulley moves the chain between sprockets; the tension pulley keeps the lower chain taut. The cable pulls the cage inward, and the return spring moves it back. The cable is held by the cable pinch bolt. Parallelogram, guide pulley, tension pulley, cable pinch bolt, return spring. One pull of the cable, and the cage moves the chain to a bigger sprocket. #Derailleur #HowItWorks #Cycling Sources in the Evidence File — link in bio.","fmt":"F9","dur":45.467,"sources":[{"pub":"Park Tool","url":"https://www.parktool.com/en-us/blog/repair-help/how-a-rear-derailleur-works"}]},{"key":"3d-explainer-20261224-02","title":"How a speaker works","hook":"A speaker's magnet never moves. The coil moves.","caption":"A speaker's magnet never moves. The coil moves. A voice coil carrying an alternating current sits in the magnetic field of a permanent magnet. The voice coil is an electromagnet; alternating current flips its polarity. The changing magnetic forces move the coil and the attached diaphragm back and forth, producing sound waves. Voice coil, permanent magnet, alternating current, diaphragm. A magnet, a coil and a moving diaphragm: that is how a speaker makes sound. #Speaker #HowItWorks #Engineering Sources in the Evidence File — link in bio.","fmt":"F9","dur":52.467,"sources":[{"pub":"HowStuffWorks","url":"https://electronics.howstuffworks.com/speaker.htm"},{"pub":"Britannica","url":"https://kids.britannica.com/scholars/article/loudspeaker/49042"}]},{"key":"3d-explainer-20261225-01","title":"How a differential works","hook":"One input, two outputs — and the wheels can spin at different speeds.","caption":"One input, two outputs — and the wheels can spin at different speeds. A differential splits engine power to two outputs and lets each drive wheel spin at a different speed. The input pinion turns the ring gear and the cage; inside are the pinion gears and side gears. Driving straight, the pinion gears do not rotate and both wheels spin at the same speed; when the car turns, the pinion gears spin, letting the wheels move at different speeds — the inner wheel slows, the outer wheel speeds up. The input pinion is smaller than the ring gear: the last gear reduction. #Differential #HowItWorks #Engineering Sources in the Evidence File — link in bio.","fmt":"F9","dur":43.1,"sources":[{"pub":"the input pinion is turning the ring gear and cage","url":"https://auto.howstuffworks.com/differential.htm"}]},{"key":"3d-explainer-20261225-02","title":"How a microphone works","hook":"Sound hits a diaphragm, and a magnet and coil turn it into electricity.","caption":"Sound hits a diaphragm, and a magnet and coil turn it into electricity. A microphone converts sound waves into electrical signals; it does not make them louder. Sound waves strike a flexible diaphragm and make it vibrate in the pattern of the waves; that movement changes an electric circuit, causing a current to flow, and the current follows the pressure on the diaphragm. In a dynamic microphone, a coil moves in a magnetic field, inducing a current. A condenser microphone uses the moving plates of a capacitor; the movement changes the voltage. Ribbon microphones use a strip of metal ribbon. #Microphone #HowItWorks #Audio Sources in the Evidence File — link in bio.","fmt":"F9","dur":48.367,"sources":[{"pub":"Britannica Kids","url":"https://kids.britannica.com/kids/article/microphone/353479"},{"pub":"Explain that Stuff","url":"https://www.explainthatstuff.com/microphones.html"},{"pub":"when a magnet moves past a coil of wire","url":"https://electronics.howstuffworks.com/microphone.htm"}]},{"key":"3d-explainer-20261226-01","title":"How a microwave oven works","hook":"A magnetron makes microwaves at about 2.45 GHz — and water, fats and sugars absorb them.","caption":"A magnetron makes microwaves at about 2.45 GHz — and water, fats and sugars absorb them. A microwave oven heats food with high-frequency electromagnetic waves called microwaves, a type of wave between radio waves and infrared. The magnetron is a kind of electron tube that generates radiation at about 2,450 megahertz. The waves are absorbed by water, fats, sugars and certain other molecules; their consequent vibrations produce heat inside the food, without warming the surrounding air. Most plastics, glass and ceramics do not absorb the waves. Metal reflects microwaves, which is why metal pans don't work well in a microwave oven. #Microwave #HowItWorks #Science Sources in the Evidence File — link in bio.","fmt":"F9","dur":59.367,"sources":[{"pub":"heat; they are not absorbed by most plastics","url":"https://home.howstuffworks.com/microwave.htm"},{"pub":"Britannica Kids","url":"https://kids.britannica.com/scholars/article/microwave-oven/52524"}]},{"key":"3d-explainer-20261226-02","title":"How a record player works","hook":"A needle traces a groove, a coil turns the vibrations into electricity — and the speakers turn it back into sound.","caption":"A needle traces a groove, a coil turns the vibrations into electricity — and the speakers turn it back into sound. A record player reproduces sound with a stylus vibrating along a groove on a rotating disc. Sound waves are stored on the disc as a series of undulations. An arm drops to the outer edge; the needle picks up vibrations, which travel along the tone arm to the cartridge. The cartridge converts them to electrical signals through a coil in a magnetic field. The signals go to the amplifier, then back to sound through the speakers. #RecordPlayer #HowItWorks #Audio Sources in the Evidence File — link in bio.","fmt":"F9","dur":47.367,"sources":[{"pub":"Britannica","url":"https://www.britannica.com/technology/phonograph"},{"pub":"HowStuffWorks","url":"https://electronics.howstuffworks.com/record-player.htm"}]},{"key":"never-meet-20261224-01","title":"Why you'd never want to meet a hippo","hook":"A hippo can't swim — but it runs at 30 km/h on land.","caption":"A hippo can't swim — but it runs at 30 km/h on land. Hippos can't swim or float: their bodies are too dense, so they move by pushing off from the bottom or walking along the riverbed. They can hold their breath for five minutes or longer. On land they can reach up to 30 km/h (19 mph).","fmt":"F13","dur":37.733,"sources":[{"pub":"Britannica","title":"How fast can hippopotamuses run on land?","url":"https://www.britannica.com/animal/How-fast-can-hippopotamuses-run-on-land"}]},{"key":"never-meet-20261224-02","title":"Why you'd never want to meet a box jellyfish","hook":"A box jellyfish has 24 eyes — venom that can kill within minutes.","caption":"A box jellyfish has 24 eyes — venom that can kill within minutes. Box jellyfish have 24 eyes of four morphological types, in four clusters of six. A Chironex fleckeri sting can kill within minutes. The Australian Museum says first aid is to flood the stung area with vinegar for at least 30 seconds and seek medical attention.","fmt":"F13","dur":37.933,"sources":[{"pub":"Lund University","url":"https://www.lunduniversity.lu.se/publication/7acfd1fd-164b-478a-a5f4-baad709d8b79"},{"pub":"Nilsson et al.","url":"https://ui.adsabs.harvard.edu/abs/2005Natur.435..201N/abstract"},{"pub":"Piontek et al.","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7285912/"},{"pub":"Australian Museum","url":"https://australian.museum/learn/animals/jellyfish/boxjellyfish/"}]},{"key":"never-meet-20261224-03","title":"Why you'd never want to meet a cassowary","hook":"A cassowary's inner toe carries a dagger-like claw up to 12 cm.","caption":"A cassowary's inner toe carries a dagger-like claw up to 12 cm long. San Diego Zoo gives up to 4 inches (10 cm) and says the bird can slice open any predator with a single swift kick. It can run up to 31 mph (50 km/h) and jump nearly 7 feet (2 m).","fmt":"F13","dur":37.833,"sources":[{"pub":"San Diego Zoo","url":"https://animals.sandiegozoo.org/animals/cassowary"},{"pub":"Wikipedia","url":"https://en.wikipedia.org/wiki/Southern_cassowary"},{"pub":"Bush Heritage Australia","url":"https://www.bushheritage.org.au/species/cassowary"}]},{"key":"never-meet-20261224-04","title":"Why you'd never want to meet a cone snail","hook":"A cone snail can't chase its prey — so it fires a harpoon tooth.","caption":"A cone snail can't chase its prey — so it fires a venomous harpoon tooth. Harpoon-like, barbed darts are released into a sack to be coated with venom, then move up into the shell's snout to inject into prey such as snails, worms and small fish. If stung, seek immediate medical attention.","fmt":"F13","dur":37.467,"sources":[{"pub":"Australian Museum","url":"https://australian.museum/learn/animals/molluscs/cone-shells-conus/"}]},{"key":"never-meet-20261225-01","title":"Why you'd never want to meet a saltwater crocodile","hook":"A saltwater crocodile has the strongest bite ever measured — 3,700 psi.","caption":"A saltwater crocodile has the strongest bite ever measured — 3,700 psi (16,460 N). It is the largest of all living reptiles, with adults averaging 3–5 metres; the largest reliably measured was at least 6.15 m. #Crocodile #Animals #NeverWantToMeet Sources in the Evidence File — link in bio.","fmt":"F13","dur":39.1,"sources":[{"pub":"Australian Museum","url":"https://australian.museum/learn/animals/reptiles/saltwater-crocodile/"},{"pub":"National Geographic","url":"https://www.nationalgeographic.com/animals/reptiles/facts/saltwater-crocodile"}]},{"key":"never-meet-20261225-02","title":"Why you'd never want to meet a stonefish","hook":"The stonefish: the most venomous fish in the world, disguised as a rock.","caption":"The stonefish is the most venomous fish in the world — and it looks like a rock. It has thirteen stout dorsal fin spines that inject a highly toxic venom; the venom causes intense pain. #Stonefish #Animals #NeverWantToMeet Sources in the Evidence File — link in bio.","fmt":"F13","dur":37.767,"sources":[{"pub":"Australian Museum","url":"https://australian.museum/learn/animals/fishes/reef-stonefish-synanceia-verrucosa/"}]},{"key":"never-meet-20261225-03","title":"Why you'd never want to meet a Komodo dragon","hook":"The Komodo dragon is the largest living lizard — with a venomous bite.","caption":"The Komodo dragon is the largest living lizard — and its bite is venomous. Venom glands in its gums produce venom that prevents blood clotting and hastens blood loss. #KomodoDragon #Animals #NeverWantToMeet Sources in the Evidence File — link in bio.","fmt":"F13","dur":37.833,"sources":[{"pub":"San Diego Zoo","url":"https://animals.sandiegozoo.org/animals/komodo-dragon"},{"pub":"Smithsonian Magazine","url":"https://www.smithsonianmag.com/science-nature/the-myth-of-the-komodo-dragons-dirty-mouth-12773932/"}]},{"key":"never-meet-20261225-04","title":"Why you'd never want to meet a blue-ringed octopus","hook":"The blue-ringed octopus is tiny, beautiful — and armed with tetrodotoxin.","caption":"The blue-ringed octopus is tiny, beautiful — and armed with tetrodotoxin. About 4.5 cm long, it flashes blue rings when disturbed; picked up, it can inject its paralysing venom. It is shy and non-aggressive, and there have been several fatalities in Australia. #BlueRingedOctopus #Animals #NeverWantToMeet Sources in the Evidence File — link in bio.","fmt":"F13","dur":38.1,"sources":[{"pub":"Australian Museum","url":"https://australian.museum/learn/animals/molluscs/blue-lined-octopus/"}]},{"key":"never-meet-20261226-01","title":"Why you'd never want to meet an inland taipan","hook":"The inland taipan is often cited as the world's most venomous snake — and its venom is rated the most toxic of all snake venoms.","caption":"The inland taipan is often cited as the world's most venomous snake — and its venom is rated the most toxic of all snake venoms in LD50 tests on mice. But it is shy, placid and rarely encountered in its remote, semi-arid homeland. #InlandTaipan #Animals #NeverWantToMeet Sources in the Evidence File — link in bio.","fmt":"F13","dur":36.433,"sources":[{"pub":"Australian Museum","url":"https://australian.museum/learn/animals/reptiles/inland-taipan/"}]},{"key":"never-meet-20261226-02","title":"Why you'd never want to meet a deathstalker scorpion","hook":"The deathstalker is one of the most dangerous scorpions on Earth — and its venom attacks the nervous system.","caption":"The deathstalker is one of the most dangerous scorpions on Earth — and its venom attacks the nervous system. It measures 80–110 mm and weighs 1.0–2.5 g; its venom contains neurotoxins. #Deathstalker #Animals #NeverWantToMeet Sources in the Evidence File — link in bio.","fmt":"F13","dur":39.9,"sources":[{"pub":"Animal Diversity Web","url":"https://animaldiversity.org/accounts/Leiurus_quinquestriatus/"}]},{"key":"never-meet-20261226-03","title":"Why you'd never want to meet a Cape buffalo","hook":"The Cape buffalo is one of the most dangerous animals on Earth — and it is known to hunt back.","caption":"The Cape buffalo is one of the most dangerous animals on Earth — and it is known to hunt back. It weighs around 1,500 pounds (700 kg), is unpredictable when cornered, and is capable of killing a human or even a lion; it can run up to 37 mph. #CapeBuffalo #Animals #NeverWantToMeet Sources in the Evidence File — link in bio.","fmt":"F13","dur":33.467,"sources":[{"pub":"Britannica Kids","url":"https://kids.britannica.com/students/assembly/view/67204"},{"pub":"they're known to be grumpy and unpredictable; they can run up to 37 miles per hour; size 4 to 5 feet tall; weight 660 to 1","url":"https://www.nationalgeographic.com/animals/mammals/facts/african-buffalo"}]},{"key":"never-meet-20261226-04","title":"Why you'd never want to meet a polar bear","hook":"The polar bear is the largest and most powerful carnivore on land — and it has no natural predators.","caption":"The polar bear is the largest and most powerful carnivore on land — except for one subspecies of grizzly bear — and it has no natural predators. It knows no fear of humans; males may stand over 12 feet (3.7 m) on their hind legs and swim more than 60 miles (100 km) without rest. #PolarBear #Animals #NeverWantToMeet Sources in the Evidence File — link in bio.","fmt":"F13","dur":39.933,"sources":[{"pub":"Britannica","url":"https://www.britannica.com/animal/polar-bear"},{"pub":"San Diego Zoo","url":"https://animals.sandiegozoo.org/animals/polar-bear"}]}];
+const fmtName = f => f === 'F9' ? 'How it works' : 'Never want to meet';
+const mmss = s => { const m = Math.floor(s / 60), r = Math.round(s % 60); return m + ':' + String(r).padStart(2, '0'); };
+const still = k => 'site_stills/' + k + '.jpg';
+const grid = document.getElementById('grid');
+function card(f) {
+  const b = document.createElement('button');
+  b.className = 'card'; b.type = 'button'; b.dataset.fmt = f.fmt;
+  b.innerHTML = '<div class="thumb"><img loading="lazy" width="540" height="960" alt="" src="' + still(f.key) + '"></div><h3></h3><p></p>';
+  b.querySelector('h3').textContent = f.title;
+  b.querySelector('p').textContent = fmtName(f.fmt) + ' · ' + mmss(f.dur);
+  b.querySelector('img').addEventListener('error', e => { e.target.style.display = 'none'; });
+  b.addEventListener('click', () => openSheet(f));
+  return b;
+}
+FILMS.forEach(f => grid.appendChild(card(f)));
+document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.filter').forEach(x => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
+  const f = btn.dataset.f;
+  grid.querySelectorAll('.card').forEach(c => { c.style.display = (f === 'all' || c.dataset.fmt === f) ? '' : 'none'; });
+}));
+const ring = document.getElementById('ring');
+const ringKeys = ['never-meet-20261225-01','3d-explainer-20261225-01','never-meet-20261225-04','3d-explainer-20261225-02','never-meet-20261225-03','never-meet-20261224-03','3d-explainer-20261224-01','never-meet-20261224-01'];
+ringKeys.forEach((k, i) => {
+  const fig = document.createElement('figure');
+  fig.style.transform = 'rotateY(' + (i * 45) + 'deg) translateZ(310px)';
+  const img = document.createElement('img'); img.src = still(k); img.alt = ''; img.width = 186; img.height = 330;
+  img.addEventListener('error', e => { e.target.style.display = 'none'; });
+  fig.appendChild(img); ring.appendChild(fig);
+});
+const pubs = new Set();
+FILMS.forEach(f => f.sources.forEach(s => pubs.add(s.pub)));
+document.getElementById('pubs').innerHTML = [...pubs].sort().map(p => '<span>' + p.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>').join('');
+const sheet = document.getElementById('sheet'), backdrop = document.getElementById('backdrop');
+function openSheet(f) {
+  document.getElementById('s-img').src = still(f.key);
+  document.getElementById('s-title').textContent = f.title;
+  document.getElementById('s-meta').textContent = fmtName(f.fmt) + ' · ' + mmss(f.dur) + ' · 1080×1920';
+  document.getElementById('s-cap').textContent = f.caption || f.hook || '';
+  const ul = document.getElementById('s-src'); ul.innerHTML = '';
+  if (f.sources.length) {
+    f.sources.forEach(s => { const li = document.createElement('li'); const a = document.createElement('a'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = s.pub + ' — ' + s.title; li.appendChild(a); ul.appendChild(li); });
+  } else { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'Cited on screen in the film.'; ul.appendChild(li); }
+  sheet.classList.add('open'); backdrop.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
+  document.getElementById('close').focus();
+}
+function closeSheet() { sheet.classList.remove('open'); backdrop.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); }
+document.getElementById('close').addEventListener('click', closeSheet);
+backdrop.addEventListener('click', closeSheet);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+</script>
+</body>
+</html>
