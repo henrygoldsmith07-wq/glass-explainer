@@ -1,0 +1,923 @@
+{
+ "version": 1,
+ "updated": "2026-12-24",
+ "licence_note": "Every asset is CC0 (public domain) from Poly Haven — free for commercial use, no attribution required. Sources linked per asset. Thumbnails and files are served from Poly Haven CDN; nothing is stored in this repo.",
+ "how_to_use": "Films import films/library.js: loadHDRI(id) sets scene.environment, loadTexture(id) returns a Texture, loadModel(id) returns an Object3D. See assets.html for the full list.",
+ "assets": [
+  {
+   "id": "hdri-studio_small_08",
+   "name": "Studio Small 08",
+   "category": "hdri",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/studio_small_08",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/studio_small_08.png?width=256&height=256&format=webp&v=7e0dab4f",
+   "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_08_1k.hdr",
+   "format": "hdr",
+   "size_kb": 1474,
+   "tags": [
+    "low contrast",
+    "indoor",
+    "urban",
+    "artificial light",
+    "studio"
+   ],
+   "use": "Glass Explainer studio key light: soft low-contrast reflections on glass and steel"
+  },
+  {
+   "id": "hdri-studio_small_03",
+   "name": "Studio Small 03",
+   "category": "hdri",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/studio_small_03",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/studio_small_03.png?width=256&height=256&format=webp&v=389b153c",
+   "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_03_1k.hdr",
+   "format": "hdr",
+   "size_kb": 1647,
+   "tags": [
+    "indoor",
+    "urban",
+    "studio",
+    "high contrast",
+    "artificial light"
+   ],
+   "use": "High-contrast studio: crisp rim highlights on cutaway edges"
+  },
+  {
+   "id": "hdri-studio_small_09",
+   "name": "Studio Small 09",
+   "category": "hdri",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/studio_small_09",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/studio_small_09.png?width=256&height=256&format=webp&v=54291356",
+   "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr",
+   "format": "hdr",
+   "size_kb": 1577,
+   "tags": [
+    "medium contrast",
+    "indoor",
+    "urban",
+    "artificial light",
+    "studio"
+   ],
+   "use": "Medium-contrast studio: neutral product-shot lighting for mechanisms"
+  },
+  {
+   "id": "hdri-brown_photostudio_02",
+   "name": "Brown Photostudio 02",
+   "category": "hdri",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/brown_photostudio_02",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/brown_photostudio_02.png?width=256&height=256&format=webp&v=4542fee3",
+   "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/brown_photostudio_02_1k.hdr",
+   "format": "hdr",
+   "size_kb": 1610,
+   "tags": [
+    "urban",
+    "studio",
+    "indoor",
+    "artificial light",
+    "natural light"
+   ],
+   "use": "Warm photo studio: soft fill for interior scenes"
+  },
+  {
+   "id": "hdri-photo_studio_01",
+   "name": "Photo Studio 01",
+   "category": "hdri",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/photo_studio_01",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/photo_studio_01.png?width=256&height=256&format=webp&v=9fbcddff",
+   "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/photo_studio_01_1k.hdr",
+   "format": "hdr",
+   "size_kb": 1560,
+   "tags": [
+    "indoor",
+    "studio",
+    "urban",
+    "medium contrast",
+    "artificial light"
+   ],
+   "use": "Clean photo studio: even light for close-up labels and glass"
+  },
+  {
+   "id": "hdri-blue_photo_studio",
+   "name": "Blue Photo Studio",
+   "category": "hdri",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/blue_photo_studio",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/blue_photo_studio.png?width=256&height=256&format=webp&v=d6972885",
+   "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/blue_photo_studio_1k.hdr",
+   "format": "hdr",
+   "size_kb": 1619,
+   "tags": [
+    "studio",
+    "indoor",
+    "artificial light",
+    "natural light",
+    "urban"
+   ],
+   "use": "Cool studio: blue-tinted reflections for tech subjects"
+  },
+  {
+   "id": "hdri-studio_small_05",
+   "name": "Studio Small 05",
+   "category": "hdri",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/studio_small_05",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/studio_small_05.png?width=256&height=256&format=webp&v=8b4ec4a5",
+   "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_05_1k.hdr",
+   "format": "hdr",
+   "size_kb": 1683,
+   "tags": [
+    "indoor",
+    "urban",
+    "studio",
+    "high contrast",
+    "artificial light"
+   ],
+   "use": "Hard studio light: dramatic shadows for dark-studio shots"
+  },
+  {
+   "id": "hdri-autoshop_01",
+   "name": "Autoshop 01",
+   "category": "hdri",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/autoshop_01",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/autoshop_01.png?width=256&height=256&format=webp&v=4fb0b21d",
+   "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/autoshop_01_1k.hdr",
+   "format": "hdr",
+   "size_kb": 1584,
+   "tags": [
+    "indoor",
+    "urban",
+    "low contrast",
+    "artificial light"
+   ],
+   "use": "Industrial autoshop: workshop lighting for machines and tools"
+  },
+  {
+   "id": "hdri-artist_workshop",
+   "name": "Artist Workshop",
+   "category": "hdri",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/artist_workshop",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/artist_workshop.png?width=256&height=256&format=webp&v=33e6d773",
+   "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/artist_workshop_1k.hdr",
+   "format": "hdr",
+   "size_kb": 1679,
+   "tags": [
+    "indoor",
+    "urban",
+    "midday",
+    "low contrast",
+    "natural light"
+   ],
+   "use": "Artist workshop: natural window light for craft and wood subjects"
+  },
+  {
+   "id": "hdri-fireplace",
+   "name": "Fireplace",
+   "category": "hdri",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/fireplace",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fireplace.png?width=256&height=256&format=webp&v=633d66cc",
+   "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/fireplace_1k.hdr",
+   "format": "hdr",
+   "size_kb": 1493,
+   "tags": [
+    "indoor",
+    "urban",
+    "night",
+    "high contrast",
+    "artificial light"
+   ],
+   "use": "Warm night interior: firelight glow for dramatic beats"
+  },
+  {
+   "id": "tex-metal_plate",
+   "name": "Metal Plate",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/metal_plate",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/metal_plate.png?width=256&height=256&format=webp&v=23925522",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 676,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_arm_1k.jpg"
+   },
+   "tags": [
+    "metal",
+    "floor",
+    "man made",
+    "indoor",
+    "outdoor"
+   ],
+   "use": "Brushed steel plates for machine housings and cutaway shells"
+  },
+  {
+   "id": "tex-blue_metal_plate",
+   "name": "Blue Metal Plate",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/blue_metal_plate",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/blue_metal_plate.png?width=256&height=256&format=webp&v=0e02b3a2",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_metal_plate/blue_metal_plate_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 387,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_metal_plate/blue_metal_plate_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_metal_plate/blue_metal_plate_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_metal_plate/blue_metal_plate_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_metal_plate/blue_metal_plate_arm_1k.jpg"
+   },
+   "tags": [
+    "metal",
+    "industrial"
+   ],
+   "use": "Painted industrial steel for appliance bodies"
+  },
+  {
+   "id": "tex-metal_plate_02",
+   "name": "Metal Plate 02",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/metal_plate_02",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/metal_plate_02.png?width=256&height=256&format=webp&v=bc5923f1",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 611,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_arm_1k.jpg"
+   },
+   "tags": [
+    "man made",
+    "metal"
+   ],
+   "use": "Worn steel plate for gears, frames and brackets"
+  },
+  {
+   "id": "tex-painted_metal_shutter",
+   "name": "Painted Metal Shutter",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/painted_metal_shutter",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/painted_metal_shutter.png?width=256&height=256&format=webp&v=6d7d385a",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_metal_shutter/painted_metal_shutter_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 613,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_metal_shutter/painted_metal_shutter_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_metal_shutter/painted_metal_shutter_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_metal_shutter/painted_metal_shutter_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_metal_shutter/painted_metal_shutter_arm_1k.jpg"
+   },
+   "tags": [
+    "man made",
+    "metal"
+   ],
+   "use": "Painted metal for shutters, panels and casings"
+  },
+  {
+   "id": "tex-rusty_metal_02",
+   "name": "Rusty Metal 02",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/rusty_metal_02",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rusty_metal_02.png?width=256&height=256&format=webp&v=d9ab12e4",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 552,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_arm_1k.jpg"
+   },
+   "tags": [
+    "metal",
+    "man made",
+    "dirty",
+    "wall",
+    "indoor"
+   ],
+   "use": "Rusty metal for aged pipes, tanks and outdoor props"
+  },
+  {
+   "id": "tex-plywood",
+   "name": "Plywood",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/plywood",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/plywood.png?width=256&height=256&format=webp&v=4fd30a5c",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plywood/plywood_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 861,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plywood/plywood_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plywood/plywood_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plywood/plywood_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plywood/plywood_arm_1k.jpg"
+   },
+   "tags": [
+    "wood",
+    "clean",
+    "man made",
+    "natural",
+    "raw wood"
+   ],
+   "use": "Plywood for crates, benches and workshop props"
+  },
+  {
+   "id": "tex-wood_table_001",
+   "name": "Wood Table 001",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/wood_table_001",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wood_table_001.png?width=256&height=256&format=webp&v=d00ea8d5",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 211,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_arm_1k.jpg"
+   },
+   "tags": [
+    "wood",
+    "clean",
+    "man made"
+   ],
+   "use": "Finished wood for tables, handles and furniture"
+  },
+  {
+   "id": "tex-dark_wood",
+   "name": "Dark Wood",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/dark_wood",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/dark_wood.png?width=256&height=256&format=webp&v=0881d887",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 737,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_arm_1k.jpg"
+   },
+   "tags": [
+    "wood",
+    "indoor"
+   ],
+   "use": "Dark wood for studio plinths and frames"
+  },
+  {
+   "id": "tex-oak_veneer_01",
+   "name": "Oak Veneer 01",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/oak_veneer_01",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/oak_veneer_01.png?width=256&height=256&format=webp&v=bd35f4bb",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 627,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_arm_1k.jpg"
+   },
+   "tags": [
+    "wood",
+    "raw wood",
+    "natural"
+   ],
+   "use": "Oak veneer for warm furniture and tool handles"
+  },
+  {
+   "id": "tex-fabric_pattern_07",
+   "name": "Fabric Pattern 07",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/fabric_pattern_07",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fabric_pattern_07.png?width=256&height=256&format=webp&v=8bf5bc82",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_pattern_07/fabric_pattern_07_col_1_1k.jpg",
+   "format": "jpg",
+   "size_kb": 770,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_pattern_07/fabric_pattern_07_col_1_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_pattern_07/fabric_pattern_07_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_pattern_07/fabric_pattern_07_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_pattern_07/fabric_pattern_07_arm_1k.jpg"
+   },
+   "tags": [
+    "fabric",
+    "cotton"
+   ],
+   "use": "Woven fabric for upholstery, straps and clothing"
+  },
+  {
+   "id": "tex-leather_red_02",
+   "name": "Leather Red 02",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/leather_red_02",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/leather_red_02.png?width=256&height=256&format=webp&v=1c5e3f29",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_red_02/leather_red_02_coll1_1k.jpg",
+   "format": "jpg",
+   "size_kb": 979,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_red_02/leather_red_02_coll1_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_red_02/leather_red_02_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_red_02/leather_red_02_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_red_02/leather_red_02_arm_1k.jpg"
+   },
+   "tags": [
+    "fabric",
+    "leather"
+   ],
+   "use": "Red leather for seats, grips and cases"
+  },
+  {
+   "id": "tex-brown_leather",
+   "name": "Brown Leather",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/brown_leather",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/brown_leather.png?width=256&height=256&format=webp&v=12e0f851",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_albedo_1k.jpg",
+   "format": "jpg",
+   "size_kb": 492,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_albedo_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_arm_1k.jpg"
+   },
+   "tags": [
+    "fabric",
+    "leather"
+   ],
+   "use": "Brown leather for belts, straps and vintage props"
+  },
+  {
+   "id": "tex-concrete_floor_worn_001",
+   "name": "Concrete Floor Worn 001",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/concrete_floor_worn_001",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor_worn_001.png?width=256&height=256&format=webp&v=87815d37",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 116,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_arm_1k.jpg"
+   },
+   "tags": [
+    "floor",
+    "man made",
+    "indoor",
+    "dirty",
+    "concrete"
+   ],
+   "use": "Worn concrete floor for industrial sets"
+  },
+  {
+   "id": "tex-white_plaster_02",
+   "name": "White Plaster 02",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/white_plaster_02",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/white_plaster_02.png?width=256&height=256&format=webp&v=fa5c48d2",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 515,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_arm_1k.jpg"
+   },
+   "tags": [
+    "plaster-concrete",
+    "wall",
+    "man made",
+    "outdoor",
+    "indoor"
+   ],
+   "use": "White plaster wall for clean studio backdrops"
+  },
+  {
+   "id": "tex-beige_wall_001",
+   "name": "Beige Wall 001",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/beige_wall_001",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/beige_wall_001.png?width=256&height=256&format=webp&v=3c72ed3c",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 32,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_arm_1k.jpg"
+   },
+   "tags": [
+    "man made",
+    "wall",
+    "plaster",
+    "outdoor",
+    "indoor"
+   ],
+   "use": "Beige plaster for interior walls"
+  },
+  {
+   "id": "tex-laminate_floor_02",
+   "name": "Laminate Floor 02",
+   "category": "texture",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/laminate_floor_02",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/laminate_floor_02.png?width=256&height=256&format=webp&v=ac2f3a73",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/laminate_floor_02/laminate_floor_02_diff_1k.jpg",
+   "format": "jpg",
+   "size_kb": 705,
+   "maps": {
+    "diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/laminate_floor_02/laminate_floor_02_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/laminate_floor_02/laminate_floor_02_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/laminate_floor_02/laminate_floor_02_rough_1k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/laminate_floor_02/laminate_floor_02_arm_1k.jpg"
+   },
+   "tags": [
+    "floor",
+    "man made",
+    "indoor",
+    "clean",
+    "wood"
+   ],
+   "use": "Laminate floor for room scenes"
+  },
+  {
+   "id": "model-Camera_01",
+   "include": {
+    "textures/Camera_01_lens_body_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Camera_01/Camera_01_lens_body_arm_1k.jpg",
+    "textures/Camera_01_body_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Camera_01/Camera_01_body_diff_1k.jpg",
+    "textures/Camera_01_strap_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Camera_01/Camera_01_strap_arm_1k.jpg",
+    "textures/Camera_01_lens_body_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Camera_01/Camera_01_lens_body_nor_gl_1k.jpg",
+    "Camera_01.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/Camera_01/Camera_01.bin",
+    "textures/Camera_01_lens_body_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Camera_01/Camera_01_lens_body_diff_1k.jpg",
+    "textures/Camera_01_body_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Camera_01/Camera_01_body_nor_gl_1k.jpg",
+    "textures/Camera_01_body_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Camera_01/Camera_01_body_arm_1k.jpg",
+    "textures/Camera_01_strap_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Camera_01/Camera_01_strap_diff_1k.jpg",
+    "textures/Camera_01_strap_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Camera_01/Camera_01_strap_nor_gl_1k.jpg"
+   },
+   "name": "Camera 01",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/Camera_01",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/Camera_01.png?width=256&height=256&format=webp&v=534c7d69",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Camera_01/Camera_01_1k.gltf",
+   "format": "gltf",
+   "size_kb": 10,
+   "polycount": 26987,
+   "tags": [
+    "props",
+    "electronics"
+   ],
+   "use": "Camera prop for tech and photography explainers"
+  },
+  {
+   "id": "model-Television_01",
+   "include": {
+    "Television_01.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Television_01/Television_01.bin",
+    "textures/Television_01_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Television_01/Television_01_arm_1k.jpg",
+    "textures/Television_01_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Television_01/Television_01_diff_1k.jpg",
+    "textures/Television_01_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Television_01/Television_01_nor_gl_1k.jpg"
+   },
+   "name": "Television 01",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/Television_01",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/Television_01.png?width=256&height=256&format=webp&v=fd00df78",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Television_01/Television_01_1k.gltf",
+   "format": "gltf",
+   "size_kb": 3,
+   "polycount": 1918,
+   "tags": [
+    "props",
+    "electronics",
+    "collection: the_shed"
+   ],
+   "use": "Television prop for screen and broadcast subjects"
+  },
+  {
+   "id": "model-Lantern_01",
+   "include": {
+    "textures/Lantern_01_brass_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Lantern_01/Lantern_01_brass_arm_1k.jpg",
+    "Lantern_01.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Lantern_01/Lantern_01.bin",
+    "textures/Lantern_01_brass_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Lantern_01/Lantern_01_brass_nor_gl_1k.jpg",
+    "textures/Lantern_01_brass_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Lantern_01/Lantern_01_brass_diff_1k.jpg"
+   },
+   "name": "Lantern 01",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/Lantern_01",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/Lantern_01.png?width=256&height=256&format=webp&v=0b1827f5",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Lantern_01/Lantern_01_1k.gltf",
+   "format": "gltf",
+   "size_kb": 5,
+   "polycount": 33902,
+   "tags": [
+    "props",
+    "lighting"
+   ],
+   "use": "Lantern prop for light and night scenes"
+  },
+  {
+   "id": "model-alarm_clock_01",
+   "include": {
+    "textures/alarm_clock_01_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_diff_1k.jpg",
+    "textures/alarm_clock_01_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_nor_gl_1k.jpg",
+    "alarm_clock_01.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/alarm_clock_01/alarm_clock_01.bin",
+    "textures/alarm_clock_01_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_arm_1k.jpg"
+   },
+   "name": "Alarm Clock 01",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/alarm_clock_01",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/alarm_clock_01.png?width=256&height=256&format=webp&v=597e9c0a",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/alarm_clock_01/alarm_clock_01_1k.gltf",
+   "format": "gltf",
+   "size_kb": 10,
+   "polycount": 13006,
+   "tags": [
+    "props",
+    "decorative",
+    "rigged"
+   ],
+   "use": "Alarm clock prop for time and routine subjects"
+  },
+  {
+   "id": "model-power_box_01",
+   "include": {
+    "textures/power_box_01_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/power_box_01/power_box_01_arm_1k.jpg",
+    "textures/power_box_01_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/power_box_01/power_box_01_nor_gl_1k.jpg",
+    "power_box_01.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/power_box_01/power_box_01.bin",
+    "textures/power_box_01_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/power_box_01/power_box_01_diff_1k.jpg"
+   },
+   "name": "Power Box 01",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/power_box_01",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/power_box_01.png?width=256&height=256&format=webp&v=c743d985",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/power_box_01/power_box_01_1k.gltf",
+   "format": "gltf",
+   "size_kb": 4,
+   "polycount": 21272,
+   "tags": [
+    "industrial",
+    "props",
+    "electronics",
+    "tools",
+    "rigged"
+   ],
+   "use": "Power box prop for electrical and energy explainers"
+  },
+  {
+   "id": "model-CoffeeCart_01",
+   "include": {
+    "textures/CoffeeCart_01_cart_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/CoffeeCart_01/CoffeeCart_01_cart_arm_1k.jpg",
+    "textures/CoffeeCart_01_props_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/CoffeeCart_01/CoffeeCart_01_props_arm_1k.jpg",
+    "CoffeeCart_01.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/CoffeeCart_01/CoffeeCart_01.bin",
+    "textures/CoffeeCart_01_props_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/CoffeeCart_01/CoffeeCart_01_props_nor_gl_1k.jpg",
+    "textures/CoffeeCart_01_cart_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/CoffeeCart_01/CoffeeCart_01_cart_nor_gl_1k.jpg",
+    "textures/CoffeeCart_01_cart_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/CoffeeCart_01/CoffeeCart_01_cart_diff_1k.jpg",
+    "textures/CoffeeCart_01_props_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/CoffeeCart_01/CoffeeCart_01_props_diff_1k.jpg"
+   },
+   "name": "Coffee Cart 01",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/CoffeeCart_01",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/CoffeeCart_01.png?width=256&height=256&format=webp&v=fd89d2cb",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/CoffeeCart_01/CoffeeCart_01_1k.gltf",
+   "format": "gltf",
+   "size_kb": 6,
+   "polycount": 27659,
+   "tags": [
+    "appliances",
+    "props",
+    "furniture",
+    "office"
+   ],
+   "use": "Coffee cart prop for machine and cafe scenes"
+  },
+  {
+   "id": "model-rubber_duck_toy",
+   "include": {
+    "textures/rubber_duck_toy_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rubber_duck_toy/rubber_duck_toy_diff_1k.jpg",
+    "rubber_duck_toy.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/rubber_duck_toy/rubber_duck_toy.bin",
+    "textures/rubber_duck_toy_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rubber_duck_toy/rubber_duck_toy_arm_1k.jpg",
+    "textures/rubber_duck_toy_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rubber_duck_toy/rubber_duck_toy_nor_gl_1k.jpg"
+   },
+   "name": "Rubber Duck Toy",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/rubber_duck_toy",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rubber_duck_toy.png?width=256&height=256&format=webp&v=ba366507",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rubber_duck_toy/rubber_duck_toy_1k.gltf",
+   "format": "gltf",
+   "size_kb": 3,
+   "polycount": 4288,
+   "tags": [
+    "props",
+    "decorative",
+    "collection: the_shed"
+   ],
+   "use": "Rubber duck prop for water and buoyancy subjects"
+  },
+  {
+   "id": "model-tea_set_01",
+   "include": {
+    "tea_set_01.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/tea_set_01/tea_set_01.bin",
+    "textures/tea_set_01_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tea_set_01/tea_set_01_nor_gl_1k.jpg",
+    "textures/tea_set_01_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tea_set_01/tea_set_01_diff_1k.jpg",
+    "textures/tea_set_01_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tea_set_01/tea_set_01_arm_1k.jpg"
+   },
+   "name": "Tea Set 01",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/tea_set_01",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/tea_set_01.png?width=256&height=256&format=webp&v=8e009379",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/tea_set_01/tea_set_01_1k.gltf",
+   "format": "gltf",
+   "size_kb": 15,
+   "polycount": 40296,
+   "tags": [
+    "props",
+    "dishes"
+   ],
+   "use": "Tea set prop for kitchen and heat subjects"
+  },
+  {
+   "id": "model-chess_set",
+   "include": {
+    "textures/chess_set_pieces_white_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chess_set/chess_set_pieces_white_nor_gl_1k.jpg",
+    "textures/chess_set_pieces_black_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chess_set/chess_set_pieces_black_nor_gl_1k.jpg",
+    "textures/chess_set_pieces_black_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chess_set/chess_set_pieces_black_arm_1k.jpg",
+    "textures/chess_set_board_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chess_set/chess_set_board_diff_1k.jpg",
+    "textures/chess_set_board_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chess_set/chess_set_board_nor_gl_1k.jpg",
+    "textures/chess_set_board_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chess_set/chess_set_board_arm_1k.jpg",
+    "chess_set.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chess_set/chess_set.bin",
+    "textures/chess_set_pieces_white_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chess_set/chess_set_pieces_white_arm_1k.jpg",
+    "textures/chess_set_pieces_black_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chess_set/chess_set_pieces_black_diff_1k.jpg",
+    "textures/chess_set_pieces_white_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chess_set/chess_set_pieces_white_diff_1k.jpg"
+   },
+   "name": "Chess Set",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/chess_set",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/chess_set.png?width=256&height=256&format=webp&v=6eb87cfb",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chess_set/chess_set_1k.gltf",
+   "format": "gltf",
+   "size_kb": 52,
+   "polycount": 76920,
+   "tags": [
+    "decorative",
+    "props"
+   ],
+   "use": "Chess set prop for strategy and logic subjects"
+  },
+  {
+   "id": "model-rock_moss_set_02",
+   "include": {
+    "textures/rock_moss_set_02_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_02/rock_moss_set_02_nor_gl_1k.jpg",
+    "textures/rock_moss_set_02_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_02/rock_moss_set_02_diff_1k.jpg",
+    "textures/rock_moss_set_02_rough_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_02/rock_moss_set_02_rough_1k.jpg",
+    "rock_moss_set_02.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_moss_set_02/rock_moss_set_02.bin"
+   },
+   "name": "Rock Moss Set 02",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/rock_moss_set_02",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rock_moss_set_02.png?width=256&height=256&format=webp&v=2acc6bcd",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_02/rock_moss_set_02_1k.gltf",
+   "format": "gltf",
+   "size_kb": 11,
+   "polycount": 57647,
+   "tags": [
+    "rocks",
+    "nature",
+    "collection: pine_forest"
+   ],
+   "use": "Mossy rocks for outdoor and nature sets"
+  },
+  {
+   "id": "model-tree_small_02",
+   "include": {
+    "textures/tree_small_02_branch_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_branch_nor_gl_1k.jpg",
+    "textures/tree_small_02_branch_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_branch_diff_1k.jpg",
+    "textures/tree_small_02_branch_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_branch_arm_1k.jpg",
+    "textures/tree_small_02_leaves_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_leaves_nor_gl_1k.jpg",
+    "textures/tree_small_02_leaves_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_leaves_diff_1k.jpg",
+    "textures/tree_small_02_leaves_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_leaves_arm_1k.jpg",
+    "textures/tree_small_02_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_nor_gl_1k.jpg",
+    "textures/tree_small_02_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_diff_1k.jpg",
+    "textures/tree_small_02_arm_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_arm_1k.jpg",
+    "tree_small_02.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/tree_small_02/tree_small_02.bin"
+   },
+   "name": "Tree Small 02",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/tree_small_02",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/tree_small_02.png?width=256&height=256&format=webp&v=3743831d",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/tree_small_02/tree_small_02_1k.gltf",
+   "format": "gltf",
+   "size_kb": 9,
+   "polycount": 4652585,
+   "tags": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: verdant_trail"
+   ],
+   "use": "Small tree for outdoor and nature sets"
+  },
+  {
+   "id": "model-potted_plant_02",
+   "include": {
+    "textures/potted_plant_02_leaves_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_diff_1k.jpg",
+    "potted_plant_02.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_02/potted_plant_02.bin",
+    "textures/potted_plant_02_pot_rough_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_rough_1k.jpg",
+    "textures/potted_plant_02_leaves_rough_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_rough_1k.jpg",
+    "textures/potted_plant_02_pot_diff_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_diff_1k.jpg",
+    "textures/potted_plant_02_leaves_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_nor_gl_1k.jpg",
+    "textures/potted_plant_02_pot_nor_gl_1k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_nor_gl_1k.jpg"
+   },
+   "name": "Potted Plant 02",
+   "category": "model",
+   "source": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/potted_plant_02",
+   "licence": "CC0",
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/potted_plant_02.png?width=256&height=256&format=webp&v=24e1bc4c",
+   "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_02/potted_plant_02_1k.gltf",
+   "format": "gltf",
+   "size_kb": 6,
+   "polycount": 69806,
+   "tags": [
+    "decorative",
+    "plants",
+    "potted plants",
+    "nature"
+   ],
+   "use": "Potted plant for interior scenes"
+  }
+ ]
+}

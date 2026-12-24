@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Explainer — free asset library</title>
+<meta name="description" content="Free CC0 HDRIs, PBR textures and 3D models used by the Glass Explainer 3D films, with sources, licences and loader snippets.">
+<style>
+:root{--bg:#05070d;--surface:#0a0e16;--line:rgba(255,255,255,.08);--text:#e8ecf2;--muted:#8b95a5;--soft:#a7b0bf;--amber:#ffd166;--cyan:#7fd6ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:rgba(5,7,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none;font-size:16px}
+.mark{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#ffd166,#ff8a4a);box-shadow:0 0 18px rgba(255,209,102,.45)}
+nav{display:flex;gap:24px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover,nav a[aria-current="page"]{color:var(--text)}
+.hero{padding:64px 0 40px}
+h1{font-size:clamp(2.3rem,5vw,3.8rem);line-height:1;letter-spacing:-.035em;margin:0 0 16px;font-weight:800}
+h1 em{font-style:normal;color:var(--amber)}
+.lede{font-size:18px;line-height:1.55;color:var(--soft);max-width:62ch;margin:0 0 24px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--amber);color:#14100a}
+.btn-primary:hover{background:#ffdc85}
+.btn-ghost{border-color:rgba(255,255,255,.14);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3)}
+.stats{display:flex;gap:40px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em;font-weight:700}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding:56px 0 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.025em;margin:0;font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--soft);font-size:14px;cursor:pointer;font-family:inherit}
+.filter:hover{border-color:rgba(255,255,255,.28);color:var(--text)}
+.filter[aria-pressed="true"]{background:var(--text);color:#0a0d14;border-color:transparent;font-weight:600}
+.filter:focus-visible,.btn:focus-visible,.copy:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 18px}
+.acard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.acard:hover{border-color:rgba(255,209,102,.45)}
+.athumb{position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,#101725,#070a12);overflow:hidden}
+.athumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.acard:hover .athumb img{transform:scale(1.04)}
+.athumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.abody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.acard h3{font-size:16px;line-height:1.25;font-weight:650;margin:0;letter-spacing:-.01em}
+.ameta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ameta a{color:var(--cyan);text-decoration:none}
+.ameta a:hover{text-decoration:underline}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.12);font-size:11.5px;color:var(--soft);letter-spacing:.02em}
+.ause{font-size:13.5px;color:var(--soft);line-height:1.45;margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.04);border-radius:6px;padding:2px 6px}
+.snip{margin-top:auto;position:relative;background:#070a12;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.5;color:#c7cedb;overflow-x:auto;white-space:pre}
+.copy{position:absolute;top:6px;right:6px;height:24px;padding:0 8px;border-radius:6px;border:1px solid rgba(255,255,255,.14);background:rgba(10,14,22,.9);color:var(--soft);font-size:11px;cursor:pointer;font-family:inherit}
+.copy:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.panel h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.panel p{margin:0 0 14px;color:var(--soft);line-height:1.55;font-size:15px}
+.panel ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:14px;line-height:1.75}
+.panel code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#c7cedb}
+.code{background:#070a12;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;color:#c7cedb;overflow-x:auto;white-space:pre;margin:0}
+.empty{padding:40px 0;color:var(--muted);font-size:15px}
+footer{margin-top:72px;padding:28px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.two{grid-template-columns:1fr}nav{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.athumb img{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark"></span>Glass Explainer</a><nav><a href="index.html#library">Library</a><a href="assets.html" aria-current="page">Assets</a><a href="index.html#formats">Formats</a><a href="index.html#made">How it's made</a><a href="index.html#evidence">Sources</a></nav></div></header>
+<main>
+<div class="wrap">
+  <section class="hero">
+    <h1>Free asset <em>library</em>.</h1>
+    <p class="lede">The HDRIs, PBR textures and 3D models the Glass Explainer films can load — every one CC0 from Poly Haven, free for commercial use, source linked. The manifest is one JSON file; the loader is one import.</p>
+    <div class="actions"><a class="btn btn-primary" href="#assets">Browse the assets</a><a class="btn btn-ghost" href="#use">How films use it</a></div>
+  </section>
+  <div class="stats" id="stats">
+    <div class="stat"><b id="s-all">—</b><span>assets</span></div>
+    <div class="stat"><b id="s-hdri">—</b><span>HDRIs</span></div>
+    <div class="stat"><b id="s-tex">—</b><span>textures</span></div>
+    <div class="stat"><b id="s-model">—</b><span>models</span></div>
+    <div class="stat"><b>CC0</b><span>licence</span></div>
+  </div>
+  <section id="assets">
+    <div class="sec-head"><h2>Assets</h2><div class="filters" role="group" aria-label="Filter assets"><button class="filter" data-f="all" aria-pressed="true">All</button><button class="filter" data-f="hdri" aria-pressed="false">HDRIs</button><button class="filter" data-f="texture" aria-pressed="false">Textures</button><button class="filter" data-f="model" aria-pressed="false">Models</button></div></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No assets in this category yet.</p>
+  </section>
+  <section id="use">
+    <div class="sec-head"><h2>How films use it</h2></div>
+    <div class="two">
+      <div class="panel"><h3>One manifest, one loader</h3><p>Every film imports <code>films/library.js</code> and asks for an asset by id. The loader reads <code>library.json</code>, caches what it fetches and hands back a Three.js texture or object.</p><ul><li>HDRIs → <code>scene.environment</code> for glass and steel reflections</li><li>Textures → <code>MeshStandardMaterial</code> maps (diffuse, normal, roughness, ARM)</li><li>Models → glTF scenes, auto-scaled and centred</li></ul></div>
+      <div class="panel"><h3>Add an asset</h3><p>Append one entry to <code>library.json</code> with its source, licence, thumbnail and direct download URL, then reference it by id. Nothing is stored in this repo — the manifest points at the Poly Haven CDN.</p><ul><li>Manifest: <a href="library.json" style="color:var(--cyan)">library.json</a></li><li>Loader: <a href="films/library.js" style="color:var(--cyan)">films/library.js</a></li><li>Licence: CC0, no attribution required</li></ul></div>
+    </div>
+    <pre class="code" style="margin-top:18px">import { loadHDRI, loadTexture, loadModel } from './films/library.js';
+
+scene.environment = await loadHDRI('hdri-studio_small_08');
+const steel = await loadTexture('tex-metal_plate');
+const camera = await loadModel('model-Camera_01');
+scene.add(camera);</pre>
+  </section>
+</div>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%"><span>Glass Explainer — free asset library. Assets: Poly Haven, CC0.</span><span><a href="index.html" style="color:var(--muted)">Back to the films</a></span></div></footer>
+</main>
+<script>
+const SAMPLE = {assets:[
+ {id:'hdri-studio_small_08',name:'Studio Small 08',category:'hdri',source:'Poly Haven',source_url:'https://polyhaven.com/a/studio_small_08',licence:'CC0',thumb:'https://cdn.polyhaven.com/asset_img/thumbs/studio_small_08.png?width=256&height=256&format=webp',download:'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_08_1k.hdr',format:'hdr',size_kb:1474,tags:['studio','indoor'],use:'Glass Explainer studio key light'},
+ {id:'tex-metal_plate',name:'Metal Plate',category:'texture',source:'Poly Haven',source_url:'https://polyhaven.com/a/metal_plate',licence:'CC0',thumb:'https://cdn.polyhaven.com/asset_img/thumbs/metal_plate.png?width=256&height=256&format=webp',download:'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg',format:'jpg',size_kb:676,tags:['metal'],use:'Brushed steel plates'},
+ {id:'model-Camera_01',name:'Camera 01',category:'model',source:'Poly Haven',source_url:'https://polyhaven.com/a/Camera_01',licence:'CC0',thumb:'https://cdn.polyhaven.com/asset_img/thumbs/Camera_01.png?width=256&height=256&format=webp',download:'https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Camera_01/Camera_01_1k.gltf',format:'gltf',size_kb:10,tags:['props'],use:'Camera prop for tech explainers'}
+]};
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+let assets = [], filter = 'all';
+function kb(n){ return n >= 1024 ? (n/1024).toFixed(1) + ' MB' : n + ' KB'; }
+function snippet(a){
+  if (a.category === 'hdri') return "scene.environment = await loadHDRI('" + a.id + "');";
+  if (a.category === 'texture') return "const tex = await loadTexture('" + a.id + "');\nmat.map = tex;";
+  return "const obj = await loadModel('" + a.id + "');\nscene.add(obj);";
+}
+function card(a){
+  const el = document.createElement('article');
+  el.className = 'acard';
+  const t = document.createElement('div');
+  t.className = 'athumb';
+  const ph = document.createElement('span'); ph.className = 'ph'; ph.textContent = a.category;
+  const img = document.createElement('img');
+  img.loading = 'lazy'; img.alt = a.name; img.width = 256; img.height = 192;
+  img.onerror = () => { img.remove(); };
+  img.src = a.thumb;
+  t.appendChild(ph); t.appendChild(img);
+  const b = document.createElement('div'); b.className = 'abody';
+  const h = document.createElement('h3'); h.textContent = a.name;
+  const meta = document.createElement('div'); meta.className = 'ameta';
+  const src = document.createElement('a'); src.href = a.source_url; src.target = '_blank'; src.rel = 'noopener'; src.textContent = a.source;
+  const lic = document.createElement('span'); lic.className = 'pill'; lic.textContent = a.licence;
+  const fmt = document.createElement('span'); fmt.textContent = (a.format || '').toUpperCase() + ' · ' + kb(a.size_kb || 0);
+  meta.appendChild(src); meta.appendChild(lic); meta.appendChild(fmt);
+  const use = document.createElement('p'); use.className = 'ause'; use.textContent = a.use || '';
+  const tags = document.createElement('div'); tags.className = 'tags';
+  (a.tags || []).slice(0, 4).forEach(x => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = x; tags.appendChild(s); });
+  const pre = document.createElement('div'); pre.className = 'snip'; pre.textContent = snippet(a);
+  const cp = document.createElement('button'); cp.className = 'copy'; cp.type = 'button'; cp.textContent = 'Copy';
+  cp.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(snippet(a)); cp.textContent = 'Copied'; setTimeout(() => cp.textContent = 'Copy', 1200); };
+  pre.appendChild(cp);
+  b.appendChild(h); b.appendChild(meta); b.appendChild(use); b.appendChild(tags); b.appendChild(pre);
+  el.appendChild(t); el.appendChild(b);
+  return el;
+}
+function render(){
+  grid.textContent = '';
+  const list = assets.filter(a => filter === 'all' || a.category === filter);
+  list.forEach(a => grid.appendChild(card(a)));
+  empty.hidden = list.length > 0;
+  document.querySelectorAll('.filter').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.f === filter)));
+}
+function counts(){
+  const c = k => assets.filter(a => a.category === k).length;
+  document.getElementById('s-all').textContent = assets.length;
+  document.getElementById('s-hdri').textContent = c('hdri');
+  document.getElementById('s-tex').textContent = c('texture');
+  document.getElementById('s-model').textContent = c('model');
+  document.querySelectorAll('.filter').forEach(btn => {
+    const f = btn.dataset.f;
+    const n = f === 'all' ? assets.length : c(f);
+    btn.textContent = btn.textContent.replace(/\s\d+$/, '') + ' ' + n;
+  });
+}
+document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => { filter = btn.dataset.f; render(); }));
+fetch('./library.json').then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status))).then(j => { assets = j.assets || []; counts(); render(); }).catch(() => { assets = SAMPLE.assets; counts(); render(); });
+</script>
+</body>
+</html>
