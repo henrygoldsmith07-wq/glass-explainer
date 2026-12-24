@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Explainer — animated scenes</title>
+<meta name="description" content="Full animated 3D scenes the Glass Explainer films can drop in — starting with an ear examination: otoscope, ear canal cutaway, eardrum and ossicles.">
+<style>
+:root{--bg:#05070d;--surface:#0a0e16;--line:rgba(255,255,255,.08);--text:#e8ecf2;--muted:#8b95a5;--soft:#a7b0bf;--amber:#ffd166;--cyan:#7fd6ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:rgba(5,7,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none;font-size:16px}
+.mark{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#ffd166,#ff8a4a);box-shadow:0 0 18px rgba(255,209,102,.45)}
+nav{display:flex;gap:24px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover,nav a[aria-current="page"]{color:var(--text)}
+.hero{padding:64px 0 36px}
+h1{font-size:clamp(2.3rem,5vw,3.8rem);line-height:1;letter-spacing:-.035em;margin:0 0 16px;font-weight:800}
+h1 em{font-style:normal;color:var(--amber)}
+.lede{font-size:18px;line-height:1.55;color:var(--soft);max-width:62ch;margin:0 0 24px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--amber);color:#14100a}
+.btn-primary:hover{background:#ffdc85}
+.btn-ghost{border-color:rgba(255,255,255,.14);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3)}
+.btn:focus-visible,.scene:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+section{padding:52px 0 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.025em;margin:0;font-weight:700}
+.scene{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;align-items:start}
+.stage{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#101725,#070a12);border:1px solid var(--line)}
+.stage canvas{width:100%;height:100%;display:block}
+.stage .hud{position:absolute;left:12px;top:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);background:rgba(5,7,13,.7);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+.stage .ctl{position:absolute;right:10px;bottom:10px;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(5,7,13,.75);color:var(--text);font-size:12px;cursor:pointer;font-family:inherit}
+.stage .ctl:hover{border-color:rgba(255,255,255,.35)}
+.scene h3{font-size:22px;letter-spacing:-.02em;margin:0 0 6px}
+.scene .meta{font-size:13px;color:var(--muted);margin:0 0 14px}
+.scene p{font-size:15px;line-height:1.6;color:var(--soft);margin:0 0 14px}
+.beats{margin:0 0 16px;padding:0;list-style:none;color:var(--muted);font-size:14px;line-height:1.7}
+.beats b{color:var(--text);font-weight:600}
+.code{background:#070a12;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;color:#c7cedb;overflow-x:auto;white-space:pre;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.panel h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.panel p{margin:0 0 14px;color:var(--soft);line-height:1.55;font-size:15px}
+.panel ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:14px;line-height:1.75}
+.panel code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#c7cedb}
+.next{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.next div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.next b{display:block;font-size:15px;margin-bottom:4px}
+.next span{font-size:13px;color:var(--muted);line-height:1.5}
+footer{margin-top:72px;padding:28px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.scene{grid-template-columns:1fr}.two{grid-template-columns:1fr}nav{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark"></span>Glass Explainer</a><nav><a href="index.html#library">Library</a><a href="scenes.html" aria-current="page">Scenes</a><a href="assets.html">Assets</a><a href="index.html#formats">Formats</a><a href="index.html#made">How it's made</a></nav></div></header>
+<main>
+<div class="wrap">
+  <section class="hero">
+    <h1>Animated <em>scenes</em>.</h1>
+    <p class="lede">Full animated 3D sequences the films can drop in — a whole examination, not a prop. Each one is a single ES module: build it, call <code>update(t)</code>, render. The first is an ear examination with an otoscope, a glass cutaway of the ear canal, the eardrum and the ossicles.</p>
+    <div class="actions"><a class="btn btn-primary" href="#scenes">See the scenes</a><a class="btn btn-ghost" href="#how">How scenes work</a></div>
+  </section>
+  <section id="scenes">
+    <div class="sec-head"><h2>Scenes</h2></div>
+    <article class="scene">
+      <div class="stage" id="stage-ear">
+        <canvas id="ear-canvas" width="540" height="960"></canvas>
+        <span class="hud">Ear examination · 12 s loop</span>
+        <button class="ctl" id="ear-ctl" type="button">Pause</button>
+      </div>
+      <div>
+        <h3>Ear examination</h3>
+        <p class="meta">12 s loop · procedural Three.js · 1080×1920 ready · scenes/ear-exam.js</p>
+        <p>A doctor's hand brings an otoscope to the ear; the tip enters the canal and the head turns to glass so the light beam, the canal, the eardrum and the three ossicles show through. The eardrum vibrates and sound rings ripple out of the cochlea.</p>
+        <ul class="beats">
+          <li><b>0–2 s</b> — otoscope and hand approach the ear, wide shot</li>
+          <li><b>2–4 s</b> — tip enters the canal, light on, head turns to glass</li>
+          <li><b>4–8 s</b> — camera pushes down the canal; labels: Pinna, Ear canal, Eardrum, Ossicles</li>
+          <li><b>8–10 s</b> — eardrum vibrates, ossicles rock, sound rings ripple</li>
+          <li><b>10–12 s</b> — pull back to the wide shot, loop</li>
+        </ul>
+        <pre class="code">import { createEarExam } from './scenes/ear-exam.js';
+
+const ear = createEarExam();
+scene.add(ear.scene);
+// per frame:
+ear.update(t);
+renderer.render(ear.scene, ear.camera);</pre>
+      </div>
+    </article>
+  </section>
+  <section id="how">
+    <div class="sec-head"><h2>How scenes work</h2></div>
+    <div class="two">
+      <div class="panel"><h3>One module per scene</h3><p>Each scene exports a factory that returns <code>{ scene, camera, update(t), duration }</code>. The film owns the renderer and the canvas; the scene owns its lights, props, labels and camera moves.</p><ul><li>Deterministic: <code>update(t)</code> is a pure function of time, so frame-by-frame renders match the live preview</li><li>Self-contained: no textures or models to download — every mesh is built in code</li><li>Composable: a film can add its own overlays, captions and music on top</li></ul></div>
+      <div class="panel"><h3>Built for the pipeline</h3><p>The same module runs in the browser preview and in <code>tools/render.mjs</code> (puppeteer-core + headless Chrome + ffmpeg) at 1080×1920, 30 fps.</p><ul><li>Source: <a href="scenes/ear-exam.js" style="color:var(--cyan)">scenes/ear-exam.js</a></li><li>Assets it can light with: <a href="assets.html" style="color:var(--cyan)">the free asset library</a></li><li>Films: <a href="index.html#library" style="color:var(--cyan)">the film library</a></li></ul></div>
+    </div>
+  </section>
+  <section id="next">
+    <div class="sec-head"><h2>Next scenes</h2></div>
+    <div class="next">
+      <div><b>Blood pressure check</b><span>Cuff inflates on the arm, artery closes, gauge climbs, then falls as the valve opens.</span></div>
+      <div><b>Knee reflex test</b><span>Reflex hammer taps the tendon, the leg kicks, the signal path lights up the spine.</span></div>
+      <div><b>Eye test</b><span>Chart letters blur, a lens slides in, the retina focuses and the image sharpens.</span></div>
+      <div><b>Vaccine injection</b><span>Needle enters the deltoid, the cutaway shows the muscle and the immune cells arriving.</span></div>
+      <div><b>Hearing test</b><span>Headphones, a tone, the ossicles and cochlea respond, the audiogram line draws.</span></div>
+      <div><b>Dental check</b><span>Mirror and probe on a tooth cutaway: enamel, dentin, pulp and the nerve.</span></div>
+    </div>
+  </section>
+</div>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%"><span>Glass Explainer — animated scenes. Three.js · procedural.</span><span><a href="index.html" style="color:var(--muted)">Back to the films</a></span></div></footer>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { createEarExam } from './scenes/ear-exam.js';
+
+const canvas = document.getElementById('ear-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(540, 960, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+const ear = createEarExam();
+const ctl = document.getElementById('ear-ctl');
+let playing = true, t0 = performance.now(), pausedAt = 0;
+
+ctl.addEventListener('click', () => {
+  playing = !playing;
+  if (playing) { t0 = performance.now() - pausedAt * 1000; ctl.textContent = 'Pause'; }
+  else { pausedAt = (performance.now() - t0) / 1000; ctl.textContent = 'Play'; }
+});
+
+function frame(now) {
+  const t = playing ? (now - t0) / 1000 : pausedAt;
+  ear.update(t);
+  renderer.render(ear.scene, ear.camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
